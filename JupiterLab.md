@@ -24,7 +24,7 @@ http://localhost:1221
 
 ## To close the connection
 CTRL + C, then Y on remote server
-sudo netstat -lpn |grep :1221 && kill PID in local
+sudo netstat -lpn | grep :1221 && kill PID in local
 ```
 
 Additional kernels can be added. To install R, two methods are available, one that uses R packages integrated into Anaconda, or connecting to the personal R session, which allows utilization of personal libraries.
