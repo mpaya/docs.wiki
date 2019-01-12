@@ -19,7 +19,7 @@ jupyter lab --no-browser --port=8888
 
 ## From your computer. 1221 is an example port, it can be modified. 
 ## Usually, there will be a link with a token, copy it on your browser and change the port accordingly.
-ssh -N -f -L localhost:1221:localhost:8888 YOUR_USER@staton.newton.utk.edu
+ssh -N -f -L localhost:1221:localhost:8888 YOUR_USER@your.host
 http://localhost:1221
 
 ## To close the connection
