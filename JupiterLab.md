@@ -2,7 +2,7 @@ JupyterLab is installed over an existing Anaconda3 installation.
 
 ```
 ## prepare environment
-echo 'export PATH=/$base/software/anaconda3-5.1.0/bin:$PATH' >> ~/.bashrc 
+echo 'export PATH=/staton/software/anaconda3-5.1.0/bin:$PATH' >> ~/.bashrc 
 source ~/.bashrc 
 ```
 
@@ -19,15 +19,21 @@ jupyter lab --no-browser --port=8888
 
 ## From your computer. 1221 is an example port, it can be modified. 
 ## Usually, there will be a link with a token, copy it on your browser and change the port accordingly.
-ssh -N -f -L localhost:1221:localhost:8888 YOUR_USER@your.host
+ssh -N -f -L localhost:1221:localhost:8888 YOUR_USER@staton.newton.utk.edu
 http://localhost:1221
 
 ## To close the connection
 CTRL + C, then Y on remote server
-sudo netstat -lpn | grep :1221 && kill PID in local
+sudo netstat -lpn |grep :1221 && kill PID in local
 ```
 
-Additional kernels can be added. To install R, two methods are available, one that uses R packages integrated into Anaconda, or connecting to the personal R session, which allows utilization of personal libraries.
+## Adding kernels
+
+Additional kernels can be added. 
+
+### R kernel
+
+To install R, two methods are available, one that uses R packages integrated into Anaconda, or connecting to the personal R session, which allows utilization of personal libraries.
 
 ```
 ## Method 1: Installation of R through conda
@@ -49,8 +55,25 @@ devtools::install_github('IRkernel/IRkernel')
 > installed.packages()[c("IRkernel"),]   ## check installation
 ```
 
+Running R code within a Python notebook is possible through magics. First, install the specific package rpy2 and dependencies.
+ ```
+module load gcc
+pip install rpy2
+pip install tzlocal
+```
+Then, within the notebook, use `%load_ext rpy2.ipython` in one cell, which will load the package for the rest of the notebook (this cell will still be in python). On a next cell, you can start with `%%R` to use R and import variables.
+```
+%%R -i df -w 5 -h 5 --units in -r 200
+# import df from global environment
+# make default figure size 5 by 5 inches with 200 dpi resolution
+```
+
+### bash kernel
+
 Installing the bash kernel is easily done with pip.
 ```
 pip install bash_kernel
 python -m bash_kernel.install
 ```
+
+To use bash within a Python notebook, start with `%%script bash`
