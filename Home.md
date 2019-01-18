@@ -2,4 +2,6 @@ Welcome to the mpaya_private wiki! This space is initially intended to write doc
 
 [[Software]]
 
-[[Galaxy]]
+[[Docker and Galaxy]]
+
+[[System-related things]]
