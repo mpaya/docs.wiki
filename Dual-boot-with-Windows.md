@@ -12,6 +12,13 @@ On installation of Linux, select 4 primary partitions, 3 will be for Windows and
 ~200 Gb for home
 ```
 
+## Make bootable media
+* From Windows: 
+    * Install Rufus, download `.iso` images and burn bootable USB.
+* From Linux:
+    * 
+    * Installing more than one Linux distributions on a single USB (https://itsfoss.com/multiple-linux-one-usb/)
+An 8 GB USB key should be enough for three or four Linux distributions. With multibootUSB, several .iso images can be burnt on for live sessions. Supposedly, some extra space can be selected to save changes on USB. 
 
 ## Installing Linux
 (Partly followed https://itsfoss.com/guide-install-linux-mint-16-dual-boot-windows/)
