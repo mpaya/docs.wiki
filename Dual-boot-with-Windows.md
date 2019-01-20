@@ -4,18 +4,25 @@ On installation of Linux, select 4 primary partitions, 3 will be for Windows and
 ~250 Gb for main Windows
 400 Mb for Windows recovery
 
-## The rest is divided in logical units for Linux and shared Data
-500 Gb for Data shared folder
-30 Gb for root
-8 Gb for swap
-200 Gb for home
+## The 4th primary partition is divided into logical partitions for Linux and shared Data
+~500 Gb for Data shared folder
+~30 Gb for root
+~500 Mb for boot
+~8 Gb for swap
+~200 Gb for home
 ```
 
 
 ## Installing Linux
+(Partly followed https://itsfoss.com/guide-install-linux-mint-16-dual-boot-windows/)
+
 1. Boot from live USB pressing `F10` or `F12` and select `Boot from removable disk`.
 2. Start installation on general tabs 
-3. Create partitions. Under `Installation type` select `something else`. Selected the free space, add with `+` a `root` logical partition, of size 10-30 Gb, use as Ext4 and mount `/`. 
+3. Create partitions. Under `Installation type` select `something else`. 
+
+    1. Create the 3 primary partitions for Windows
+    2. Linux. Selected the remaining free space, add with `+` a `root` logical partition, of size 10-30 Gb, use as Ext4 and mount `/`. Repeat to mount `boot` on 500 Mb.  For swap, I have 8 Gb RAM and swap will be the same. Home, also used as Ext4, will be larger to store files as needed. The remaining is formatted as NTFS for shared Data storage.
+4. Finish installation wizard.
 
 ## Recover access to Ubuntu
 
@@ -51,12 +58,23 @@ sudo mount /dev/sda5 /mnt/mydir/
 sudo mount /dev/sda6 /mnt/mydir/boot
 ```
 
-mint@mint ~ $ for i in /sys /proc /run /dev; do sudo mount --bind "$i" "/mnt/mydir$i"; done
-mint@mint ~ $ sudo chroot /mnt/mydir
-mint / # grub-install /dev/sda
-Installing for i386-pc platform.
-Installation finished. No error reported.
-mint / # update-grub
+4. Bind mount some other necessary stuff:
+```
+for i in /sys /proc /run /dev; do sudo mount --bind "$i" "/mnt/mydir$i"; done
+```
+5. If Ubuntu is installed in EFI mode, use `sudo fdisk -l | grep -i efi` or GParted to find your EFI partition. It will have a label of EFI. Mount this partition, replacing `sdXY` with the actual partition number for your system:
+```
+sudo mount /dev/sdXY /mnt/boot/mydir/efi
+```
+6. `chroot` into your Ubuntu install:
+```
+sudo chroot /mnt/mydir
+```
+7. reinstall grub:
+```
+grub-install /dev/sda
+update-grub
+
 Generating grub configuration file ...
 Found linux image: /boot/vmlinuz-3.19.0-32-generic
 Found initrd image: /boot/initrd.img-3.19.0-32-generic
@@ -66,46 +84,71 @@ Found memtest86+ image: /memtest86+.bin
 Found Windows 10 (loader) on /dev/sda1
 Found Windows 10 (loader) on /dev/sda2
 done
-mint / # exit
-exit
-mint@mint ~ $ sudo reboot
+```
+8. If Ubuntu is installed in EFI mode, and EFI partition UUID has changed, you may need to update it in `/etc/fstab`. Compare it:
+```
+blkid | grep -i efi
+grep -i efi /etc/fstab
+```
+If current EFI partition UUID (from `blkid`) differs from the one in `/etc/fstab`, update /etc/fstab with current UUID.
 
-to change options, go to /etc/default/grub
+9. If no errors are reported, exit and reboot.
+```
+exit
+sudo reboot
+```
+
+## Tuning
+
+* To change options, go to `/etc/default/grub`
+```
 nouveau.modeset=0
 GRUB_CMDLINE_LINUX_DEFAULT="nouveau.modeset=0” #change grub settings
+```
+```
 sudo update-grub2 #update grub!
 sudo reboot #restart
+```
 
-Other options are available here:
-http://ubuntuforums.org/showthread.php?t=1542338
+Other options are available here: http://ubuntuforums.org/showthread.php?t=1542338
 
-The default line to run is indicated here:
+* The default line to run is indicated here:
+```
 GRUB_DEFAULT=0
+```
 
-Resolutions available to GRUB 2 can be displayed by typing vbeinfo in the GRUB 2 command line.
+* Resolutions available to GRUB 2 can be displayed by typing `vbeinfo` in the GRUB 2 command line.
+```
 #GRUB_GFXMODE=640x480
+```
 
-In /etc/grub.d:
-To make the memtest86+ lines so that they do not display enter:
+* In `/etc/grub.d`:
+    * To make the memtest86+ lines so that they do not display enter:
+```
 sudo chmod -x /etc/grub.d/20_memtest86+
-To make the duplicate windows entries go away:
+```
+    * To make the duplicate windows entries go away:
+```
 sudo chmod -x /etc/grub.d/30_os-prober  #it deleted all windows entries
+```
 
-To make the font larger and more readable. 
+* To make the font size larger and more readable. 
+```
 sudo grub-mkfont --output=/boot/grub/DejaVuSansMono.pf2 \
 --size=24 /usr/share/fonts/truetype/ttf-dejavu/DejaVuSansMono.ttf  # Ignore errors
+
 gksu gedit /etc/default/grub  #to add line 
 GRUB_FONT=/boot/grub/DejaVuSansMono.pf2
+
 sudo update-grub
+```
 
-I'm going to try to customize the menu by editing 40_custom
-gksu gedit /etc/grub.d/40_custom
-Then adding lines:
-
+* Customization of the menu by adding the lines with `gksu gedit /etc/grub.d/40_custom`
+```
 menuentry "Windows 10" --class windows --class os {
    insmod ntfs
    search --no-floppy --set=root --fs-uuid 806877AC6877A018
    ntldr /bootmgr
 }
-
-sudo update-grub
+```
+And update with `sudo update-grub`
