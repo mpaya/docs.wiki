@@ -7,3 +7,5 @@
 
 
 * Fix ethernet killer app
+
+* Fix boot partition table
