@@ -29,10 +29,18 @@ On installation of Linux, select 4 primary partitions, 3 will be for Windows and
 1. Boot from live USB pressing `F10` or `F12` and select `Boot from removable disk`.
 2. Start installation on general tabs 
 3. Create partitions. Under `Installation type` select `something else`. 
-
-    1. Create the 3 primary partitions for Windows
-    2. Linux. Selected the remaining free space, add with `+` a `root` logical partition, of size 10-30 Gb, use as Ext4 and mount `/`. Repeat to mount `boot` on 500 Mb.  For swap, I have 8 Gb RAM and swap will be the same. Home, also used as Ext4, will be larger to store files as needed. The remaining is formatted as NTFS for shared Data storage.
+    1. Create the 3 _primary_ **NTFS** partitions for Windows
+    2. Linux. Select the remaining free space and add _logical_ partitions with `+`.
+          1. `root` partition, of size 10-30 Gb, use as **Ext4** and mount `/`. 
+          2. Repeat to mount `boot` on 500 Mb.  
+          3. For `swap`, the same 8 Gb as RAM will be selected. 
+          4. `home`, also used as **Ext4**, will be larger as needed to store files. 
+          5. The remaining is formatted as **NTFS** for shared Data storage.
 4. Finish installation wizard.
+
+## Install Windows
+
+On the NTFS partitions specifically created for this OS.
 
 ## Recover access to Ubuntu
 
