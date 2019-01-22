@@ -93,8 +93,75 @@ no-clobber=true
 !
 ```
 
-2. 
+2. Excluding and Including Objects
 
+`drive` allows you to specify a '.driveignore' file similar to your .gitignore, in the root directory of the mounted drive.
+```
+cat << $ >> .driveignore
+# My drive ignore file
+\.gd$
+\.so$
+\.swp$
+$
+```
+Cases can be specified to override the ignore action.
+```
+cat << $ >> .driveignore
+^\.
+!^\.bashrc # .bashrc files won't be ignored
+_export$ # _export files are to be ignored
+!must_export$ # the exception to the clause anything with "must_export"$ won't be ignored
+$
+```
+
+3. Pulling
+
+The `pull` command downloads data that does not exist locally but does remotely on Google drive, and may delete local data that is not present on Google Drive. 
+```
+## pull all files from current path
+drive pull
+
+## pull and decrypt your data that is stored encrypted
+drive pull -decryption-password '$JiME5Umf' influx.txt
+
+## Pulling by matches
+cd ~/myDrive/content/2015
+drive pull -matches vines doc
+
+## force download from paths with no changes
+drive pull -force
+
+## pull specific files or directories
+drive pull photos/img001.png docs
+
+## pull content up to a desired depth
+drive pull -depth 2 heavy-files summaries
+
+## Traverse deep to infinity and beyond
+drive pull -depth -1 all-my-files
+```
+Other options include `-id`, `-starred`, `-files`, `-directories`, `-ignore-checksum`, `-piped`, etc. For Google Docs documents, `-export pdf,rtf,docx,txt` can specify the format of the exported file; `-explicitly-export` can be used instead of `-force`. The default export directory is `\_exports`, and can be changed with `-exports-dir` and all files into a same folder with `-same-exports-dir`. Many formats are supported.
+
+4. Pushing
+
+The `push` command uploads data to Google Drive to mirror data stored locally. It has similar options as `pull` to specify depth or paths to upload. Traversing symlinks has been added for consistency with Drive.
+```
+##  push all of the files from the current path
+drive push
+
+## select where some path will be stored in Drive
+drive push -destination drive/path/c3 music/Travi$+Future integrals/complex/compilations
+
+## enable checksum verification during a push
+drive push -ignore-checksum=false
+
+## encrypt data remotely
+drive push -encryption-password '$JiME5Umf' influx.txt
+
+## piped backup of the current working directory
+tar czf - . | drive push -piped backup-$(date +"%m-%d-%Y-"%T"").tar.gz
+```
+Other options are `-fix-clashes` to allow auto-renaming, `-ignore-name-clashes` to prevent aborting by clashes, `-ignore-conflict` to disable safety warning if data could be lost, `-no-clobber` to get changes that won't overwrite anything, `-quiet` or `-no-prompt` to push without user input. `-convert` to convert a file to Google Docs format, etc.
 
 ### De Initializing.
 
