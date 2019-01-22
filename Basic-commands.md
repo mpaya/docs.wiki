@@ -48,4 +48,12 @@ setfacl -dm u::rwx,g::rwx,o::r /path_to/shared_dir
 ```
 
 * System update, upgrade and clean all-in-one
+```
+sudo bash -c 'for i in update {,dist-}upgrade auto{remove,clean}; do apt-get $i -y; done'
+```
 
+* Modify the shell prompt
+```
+echo -e '\n# Custom shell prompt (default \s-\v\$)\nexport PS1="[\h \W]\$ "' >> ~/.bashrc 
+source ~/.bashrc
+```
