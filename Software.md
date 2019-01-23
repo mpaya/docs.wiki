@@ -4,6 +4,8 @@
 
 [[JupiterLab]]
 
+[[ngs.plot]]
+
 ### General 
 
 [[drive]] 
