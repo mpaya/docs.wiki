@@ -67,6 +67,12 @@ Paste the authorization code:
 
 cd ~/gdrive
 ```
+Here, symlinks can be used to indicate what files or directories to upload.
+```
+ln -s ../software .
+drive push
+```
+
 ### Settings
 1. Resource configuration files (.driverc)
 
@@ -149,8 +155,11 @@ The `push` command uploads data to Google Drive to mirror data stored locally. I
 ##  push all of the files from the current path
 drive push
 
+## push specific files or directories
+drive push software/ igv/
+
 ## select where some path will be stored in Drive
-drive push -destination drive/path/c3 music/Travi$+Future integrals/complex/compilations
+drive push -destination Desktop/UPM commands.txt galaxy/
 
 ## enable checksum verification during a push
 drive push -ignore-checksum=false
