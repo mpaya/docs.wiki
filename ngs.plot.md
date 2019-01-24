@@ -58,6 +58,11 @@ Usage: ngs.plot.r -G genome -R region -C [cov|config]file
   -IN  Shall interval be larger than flanking in plot?(0 or 1, default=automatic)
   -FI  Forbid image output if set to 1(default=0)
 ```
+Additionally
+```
+-GO  ranking genes/regions - hierarchical clustering (hc) and k-means (km)
+```
+
 ### Single plot
 ```
 ngs.plot.r \
