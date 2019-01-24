@@ -172,10 +172,24 @@ tar czf - . | drive push -piped backup-$(date +"%m-%d-%Y-"%T"").tar.gz
 ```
 Other options are `-fix-clashes` to allow auto-renaming, `-ignore-name-clashes` to prevent aborting by clashes, `-ignore-conflict` to disable safety warning if data could be lost, `-no-clobber` to get changes that won't overwrite anything, `-quiet` or `-no-prompt` to push without user input. `-convert` to convert a file to Google Docs format, etc.
 
+### Working with restricted folders
+
+`drive` does not work with `sudo`, so logging as root would do the trick.
+```
+cd ~/gdrive
+sudo su   # type password
+
+## The environment has to be loaded manually. 
+# On .profile, an absolute path is specified, it can be sourced
+source ../.profile
+# On .bash_rc, the path is relative to $HOME, which has changed
+export GOPATH=../software/go
+export PATH=$GOPATH:$GOPATH/bin:$PATH
+```
+
 ### De Initializing.
 
 On the opposite, credentials and configuration can be removed.
 ```
 drive deinit [-no-prompt]
 ```
-
