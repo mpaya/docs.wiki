@@ -62,8 +62,10 @@ docker start my_named_dock
 docker stop my_named_dock
 
 ## start the container in interactive mode (also -it)
-## to access the system and e.g. install software
+# attach container’s STDIN
 docker start --interactive my_named_dock
+# to open an interactive shell to the container
+docker exec -it my_named_dock bash
 
 ## Command to restart the container
 docker exec my_named_dock restart
