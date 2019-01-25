@@ -4,6 +4,8 @@
 
 [[JupiterLab]]
 
+[[MAnorm]]
+
 [[ngs.plot]]
 
 ### General 
