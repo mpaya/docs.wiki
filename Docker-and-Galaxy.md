@@ -1,3 +1,3 @@
 ## Docker
 
-[[Installation of Docker | docker_01]]
+[[Software to use Docker images]]
