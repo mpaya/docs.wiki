@@ -77,3 +77,19 @@ python -m bash_kernel.install
 ```
 
 To use bash within a Python notebook, start with `%%script bash`
+
+## Problem with kernel
+
+A way to see what kernels are installed, run this code:
+```
+jupyter kernelspec list
+```
+
+For message `Error: package ‘pbdZMQ’ was installed by an R version with different internals; it needs to be reinstalled for use with this R version`, update R packages;
+```
+# list all packages where an update is available
+old.packages()
+
+# update all available packages without prompt
+update.packages(ask = FALSE)
+```
