@@ -6,7 +6,7 @@ install.packages(c("tidyverse","pheatmap","RColorBrewer","VennDiagram"))
 
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
-BiocManager::install("DESeq2", version = "3.8")
+BiocManager::install(c("DESeq2", "KEGGREST"))
 
 ```
 
