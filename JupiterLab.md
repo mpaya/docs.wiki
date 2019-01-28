@@ -38,7 +38,7 @@ To install R, two methods are available, one that uses R packages integrated int
 ```
 ## Method 1: Installation of R through conda. Packages can be installed here
 conda install -c r r-essentials
-R      ## run byanaconda
+R      ## run by anaconda
 install.packages(c("tidyverse"))
 
 ## Method 2: Full installation of R, prepare environment and install kernel for jupyter. 
