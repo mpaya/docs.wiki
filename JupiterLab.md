@@ -36,8 +36,10 @@ Additional kernels can be added.
 To install R, two methods are available, one that uses R packages integrated into Anaconda, or connecting to the personal R session, which allows utilization of personal libraries.
 
 ```
-## Method 1: Installation of R through conda
+## Method 1: Installation of R through conda. Packages can be installed here
 conda install -c r r-essentials
+R      ## run byanaconda
+install.packages(c("tidyverse"))
 
 ## Method 2: Full installation of R, prepare environment and install kernel for jupyter. 
 ## It requires certain libraries to be installed on the system.
