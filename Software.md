@@ -2,7 +2,7 @@
 
 [[Anaconda]]
 
-[[JupiterLab]]
+[[JupiterLab]] and some [[tricks | jupyter_nb_tricks]]
 
 [[MAnorm]]
 
