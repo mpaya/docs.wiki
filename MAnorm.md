@@ -4,7 +4,8 @@ pip install -U manorm
 ```
 ## Basic usage
 ```
-manorm --p1 sample1_peaks.bed --p2 sample2_peaks.bed --r1 sample1_reads.bed --r2 sample2_reads.bed
+manorm --p1 sample1_peaks.bed --p2 sample2_peaks.bed -\
+-r1 sample1_reads.bed --r2 sample2_reads.bed \
 --n1 name1 --n2 name2 -o output_dir
 ```
 
