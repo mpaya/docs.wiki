@@ -41,7 +41,7 @@ manorm \
 --name2 flowers \
 --paired-end \
 -o "$out_dir" \
-> manorm.log
+2> manorm.log
 
 mv manorm.log "$out_dir"
 ```
