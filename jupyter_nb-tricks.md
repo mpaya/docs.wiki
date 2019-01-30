@@ -1,12 +1,13 @@
 # R
-### Preparation of packages in Anaconda's R
+### Installation of packages 
+This can be applied to either R or Anaconda's R version.
 ```
 update.packages(ask = FALSE)
-install.packages(c("tidyverse","pheatmap","RColorBrewer","VennDiagram"))
+install.packages(c("tidyverse","pheatmap","RColorBrewer","VennDiagram","reshape"))
 
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
-BiocManager::install(c("DESeq2", "KEGGREST"))
+BiocManager::install(c("DESeq2", "edgeR", "KEGGREST"))
 
 ```
 
