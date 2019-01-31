@@ -15,3 +15,9 @@ BiocManager::install(c("DESeq2", "edgeR", "KEGGREST"))
 ```
 options(repr.plot.width=10, repr.plot.height=11)
 ```
+### Hide warning messages
+```
+options(warn=-1)
+res <- fun_lots_warnings()
+options(warn=0)
+```
