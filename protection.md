@@ -76,14 +76,16 @@ sudo freshclam
 ### Usage
 ClamAV provides a simple Scanner, `clamscan`. Here is an example.
 ```
+## General usage
 clamscan [options] [file/directory/-]
 
+## example
+cd
 clamscan \
 --recursive=yes \
 --infected \
 --log=scan.log \
---max-filesize=2G \
---alert-encrypted=yes
+--max-filesize=1048M 
 ```
 
 To test and manage signatures, the tools `clambc`, `sigtool` and `freshclam` may be used.
