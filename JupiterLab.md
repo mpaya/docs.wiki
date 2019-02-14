@@ -80,7 +80,7 @@ python -m bash_kernel.install
 
 To use bash within a Python notebook, start with `%%script bash`
 
-## Problem with kernel
+## Problem with R kernel
 
 A way to see what kernels are installed, run this code:
 ```
@@ -95,3 +95,15 @@ old.packages()
 # update all available packages without prompt
 update.packages(ask = FALSE)
 ```
+
+# nbextension variable inspector
+
+```
+## Install extension
+pip install jupyter_contrib_nbextensions
+jupyter contrib nbextension install --user
+
+## Enable
+jupyter nbextension enable varInspector/main
+```
+The validation is OK.
