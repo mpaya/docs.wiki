@@ -127,12 +127,27 @@ sudo apt install nodejs npm
 
 ## variable inspector
 ### labextension for LAB
+https://www.npmjs.com/package/@lckr/jupyterlab_variableinspector
 ```
 ## Install extension and confirm installation
 jupyter labextension install @lckr/jupyterlab_variableinspector
 jupyter labextension list
 ```
 List indicates `@lckr/jupyterlab_variableinspector v0.1.0  enabled  OK`. After opening Jupyter, on right click in a notebook, the last option is `Open Variable Inspector`, and a new window will appear. On top, it indicates `Inspecting python-kernel 'python3'`.
+
+Trying to install from github.
+```
+jupyter labextension uninstall @lckr/jupyterlab_variableinspector
+
+cd ~/software
+git clone https://github.com/lckr/jupyterlab-variableInspector
+cd jupyterlab-variableInspector/
+
+npm install
+npm run build
+jupyter labextension install . 
+```
+Now I see `Inspecting R-kernel 'ir'` on Jupyter lab. It switches between Python and R depending on the notebook in use. It does not work with Bash.
 
 ### nbextension for NOTEBOOK
 ```
