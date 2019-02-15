@@ -1,3 +1,5 @@
+# Installation
+## New installation
 JupyterLab is installed over an existing Anaconda3 installation.
 
 ```
@@ -10,7 +12,15 @@ Then, it is simply installed using conda
 ```
 conda install -c conda-forge jupyterlab
 ```
+## Run Jupyter
+Running the lab or the notebook are simple commands.
+```
+jupyter lab
 
+jupyter notebook
+```
+
+## Running from a remote server
 JupyterLab can be run from a remote server. Instructions followed from [https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/](https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/)
 
 ```
@@ -27,7 +37,13 @@ CTRL + C, then Y on remote server
 sudo netstat -lpn |grep :1221 && kill PID in local
 ```
 
-## Adding kernels
+## Upgrade
+To upgrade Jupyter, simply do it through pip
+```
+pip install -U jupyterlab
+```
+
+# Adding kernels
 
 Additional kernels can be added. 
 
@@ -96,19 +112,29 @@ old.packages()
 update.packages(ask = FALSE)
 ```
 
-# variable inspector
-## labextension for LAB
+# Extensions
+The base JupyterLab application includes a core set of extensions, which provide the features described in this user guide (notebook, terminal, text editor, etc.) You can install new extensions using the name of a valid JupyterLab extension npm package on npm (package manager for Node.js packages). Use the `my-extension@version` syntax to install a specific version of an extension
 ```
-## prepare environment
+jupyter labextension install my-extension
+jupyter labextension install my-extension@1.2.3
+```
+
+`npm` is a package manager for the JavaScript programming language. Both Node.js and it's package manager `npm` are installed together.
+```
 sudo apt-get update
 sudo apt install nodejs npm
+```
 
+## variable inspector
+### labextension for LAB
+```
 ## Install extension and confirm installation
 jupyter labextension install @lckr/jupyterlab_variableinspector
 jupyter labextension list
 ```
+List indicates `@lckr/jupyterlab_variableinspector v0.1.0  enabled  OK`. After opening Jupyter, on right click in a notebook, the last option is `Open Variable Inspector`, and a new window will appear. On top, it indicates `Inspecting python-kernel 'python3'`.
 
-## nbextension for NOTEBOOK
+### nbextension for NOTEBOOK
 ```
 ## Install extension
 pip install jupyter_contrib_nbextensions
@@ -118,4 +144,4 @@ jupyter contrib nbextension install --sys-prefix
 ## Enable
 jupyter nbextension enable varInspector/main
 ```
-The validation is OK.
+`The validation is OK`
