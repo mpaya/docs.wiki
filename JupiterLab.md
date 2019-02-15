@@ -96,12 +96,24 @@ old.packages()
 update.packages(ask = FALSE)
 ```
 
-# nbextension variable inspector
+# variable inspector
+## labextension for LAB
+```
+## prepare environment
+sudo apt-get update
+sudo apt install nodejs npm
 
+## Install extension and confirm installation
+jupyter labextension install @lckr/jupyterlab_variableinspector
+jupyter labextension list
+```
+
+## nbextension for NOTEBOOK
 ```
 ## Install extension
 pip install jupyter_contrib_nbextensions
 jupyter contrib nbextension install --user
+jupyter contrib nbextension install --sys-prefix
 
 ## Enable
 jupyter nbextension enable varInspector/main
