@@ -7,7 +7,7 @@ Using `ggplot`, there are three functions in the [docs](https://ggplot2.tidyvers
     * Changing `position` to `"stack"` or `"identity"`, and using `bins` or `binsize` give same behavior
     * The range of the x_axis must be extended by `bin/2` by each side
     * The table of results will start with half data from your intended start point.
-* `stat_bin` can have breaks specified, such as `seq(0,1500,100)`
+* `stat_bin` can have `breaks` specified, such as `seq(0,1500,100)`
     * The first range is `0:bin`
     * Other arguments include `binwidth`, `bins` and `center`
 
