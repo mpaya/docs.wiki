@@ -1,6 +1,6 @@
 ## ngs.plot
 ### Installation 
-```
+```bash
 cd ~/software
 tar xzf ngsplot-2.61.tar.gz
 
@@ -14,14 +14,14 @@ PATH=~/software/anaconda2/bin/:$PATH
 ```
 
 Some packages need to be installed in R.
-```
+```R
 install.packages("doMC", dep=T)
 install.packages("caTools", dep=T)
 install.packages("utils", dep=T)
 ```
 
 Install databases. If the one desired cannot be installed, making up a name just works.
-```
+```bash
 ## Arabidopsis database is ready for easy installation
 ngsplotdb.py install ngsplotdb_Tair10_21_3.00.tar.gz
 ```
@@ -99,7 +99,7 @@ Usage: ngs.plot.r -G genome -R region -C [cov|config]file
 ```
 
 ### Single plot
-```
+```bash
 ngs.plot.r \
 -G Bra3.0 \
 -R bed \
@@ -121,7 +121,7 @@ bam_files/2_filt-markdup_ChIP.bam:bam_files/2_filt-markdup_INPUT.bam	gene_lists/
 bams/2_filt-markdup_FL_C1.bam:bams/2_filt-markdup_FL_I1.bam	gene_lists/Bra_3.0_genes.bed	"Flowers"
 ```
 And run the command
-```
+```bash
 ngs.plot.r \
 -G Bra3.0 \
 -R bed \
