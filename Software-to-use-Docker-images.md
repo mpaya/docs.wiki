@@ -5,7 +5,7 @@
 When you want to use docker containers on your computer, an easy way is to install docker. It will require `root` privileges
 
 ### Installation
-```
+```bash
 ## First, set up the repository
 sudo apt-get update
 dpkg -l curl (to check if it is installed)
@@ -36,7 +36,7 @@ docker --version
 docker info
 ```
 ### Basic usage of docker
-```
+```bash
 ## Inspect containers
 $ docker ps   #shows running containers
 $ docker inspect   #info on a container (incl. IP address)
@@ -82,7 +82,7 @@ docker exec my_named_dock restart
 ### Singularity at CESGA
 
 They have a module for Singularity
-```
+```bash
 $ module avail singularity
 
 -------------------------- Core ---------------------------
@@ -90,7 +90,7 @@ $ module avail singularity
 ```
 
 ### Basic usage of Singularity
-```
+```bash
 singularity shell docker://ubuntu:latest
 
 singularity run docker://ubuntu:latest
