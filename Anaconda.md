@@ -1,6 +1,6 @@
 # Installing anaconda
 
-```
+```bash
 cd ~/software
 
 wget https://repo.anaconda.com/archive/Anaconda3-5.2.0-Linux-x86_64.sh
@@ -18,11 +18,11 @@ conda update conda
 
 ### manage packages
 See outdated packages
-```
+```bash
 pip list --outdated
 ```
 To upgrade single or all packages.
-```
+```bash
 ## For all packages
 for pkg in $(pip list --outdated | sed 's; \+;\t;g' | cut -f1 | sed 1,2d); do pip install --upgrade $pkg; done
 
