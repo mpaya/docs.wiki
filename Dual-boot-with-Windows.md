@@ -17,7 +17,7 @@ On installation of Linux, select 4 primary partitions, 3 will be for Windows and
     * Install Rufus, download `.iso` images and burn bootable USB.
 * From Linux:
     * Burn single image into USB through command line
-    ```
+    ```bash
     sudo umount /dev/sd<?><?>  
     sudo dd bs=4M if=input.iso of=/dev/sd<?> conv=fdatasync
     ```
@@ -48,7 +48,7 @@ Instructions followed from http://askubuntu.com/questions/88384/how-can-i-repair
 
 1. Boot from the live USB in "Try Ubuntu" mode.
 2. Determine the partition number of your main partition with `sudo fdisk -l`, `sudo blkid` or GParted.
-```
+```bash
 sudo fdisk -l
 Disk /dev/sda: 931.5 GiB, 1000204886016 bytes, 1953525168 sectors
 Units: sectors of 1 * 512 = 512 bytes
@@ -70,26 +70,26 @@ Device     Boot     Start        End    Sectors   Size Id Type
 ```
 
 3. Mount your partition. If you have a separate `/boot`, `/var` or `/usr` partitions, repeat `mount`.
-```
+```bash
 sudo mkdir /mnt/mydir
 sudo mount /dev/sda5 /mnt/mydir/
 sudo mount /dev/sda6 /mnt/mydir/boot
 ```
 
 4. Bind mount some other necessary stuff:
-```
+```bash
 for i in /sys /proc /run /dev; do sudo mount --bind "$i" "/mnt/mydir$i"; done
 ```
 5. If Ubuntu is installed in EFI mode, use `sudo fdisk -l | grep -i efi` or GParted to find your EFI partition. It will have a label of EFI. Mount this partition, replacing `sdXY` with the actual partition number for your system:
-```
+```bash
 sudo mount /dev/sdXY /mnt/boot/mydir/efi
 ```
 6. `chroot` into your Ubuntu install:
-```
+```bash
 sudo chroot /mnt/mydir
 ```
 7. reinstall grub:
-```
+```bash
 grub-install /dev/sda
 update-grub
 
@@ -104,14 +104,14 @@ Found Windows 10 (loader) on /dev/sda2
 done
 ```
 8. If Ubuntu is installed in EFI mode, and EFI partition UUID has changed, you may need to update it in `/etc/fstab`. Compare it:
-```
+```bash
 blkid | grep -i efi
 grep -i efi /etc/fstab
 ```
 If current EFI partition UUID (from `blkid`) differs from the one in `/etc/fstab`, update /etc/fstab with current UUID.
 
 9. If no errors are reported, exit and reboot.
-```
+```bash
 exit
 sudo reboot
 ```
@@ -123,7 +123,7 @@ sudo reboot
 nouveau.modeset=0
 GRUB_CMDLINE_LINUX_DEFAULT="nouveau.modeset=0” #change grub settings
 ```
-```
+```bash
 sudo update-grub2 #update grub!
 sudo reboot #restart
 ```
@@ -142,16 +142,16 @@ GRUB_DEFAULT=0
 
 * In `/etc/grub.d`:
     * To make the memtest86+ lines so that they do not display enter:
-```
+```bash
 sudo chmod -x /etc/grub.d/20_memtest86+
 ```
     * To make the duplicate windows entries go away:
-```
+```bash
 sudo chmod -x /etc/grub.d/30_os-prober  #it deleted all windows entries
 ```
 
 * To make the font size larger and more readable. 
-```
+```bash
 sudo grub-mkfont --output=/boot/grub/DejaVuSansMono.pf2 \
 --size=24 /usr/share/fonts/truetype/ttf-dejavu/DejaVuSansMono.ttf  # Ignore errors
 
