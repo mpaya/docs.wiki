@@ -2,19 +2,19 @@
 ## New installation
 JupyterLab is installed over an existing Anaconda3 installation.
 
-```
+```bash
 ## prepare environment
 echo 'export PATH=/staton/software/anaconda3-5.1.0/bin:$PATH' >> ~/.bashrc 
 source ~/.bashrc 
 ```
 
 Then, it is simply installed using conda
-```
+```bash
 conda install -c conda-forge jupyterlab
 ```
 ## Run Jupyter
 Running the lab or the notebook are simple commands.
-```
+```bash
 jupyter lab
 
 jupyter notebook
@@ -23,7 +23,7 @@ jupyter notebook
 ## Running from a remote server
 JupyterLab can be run from a remote server. Instructions followed from [https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/](https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/)
 
-```
+```bash
 ## within the server
 jupyter lab --no-browser --port=8888
 
@@ -39,7 +39,7 @@ sudo netstat -lpn |grep :1221 && kill PID in local
 
 ## Upgrade
 To upgrade Jupyter, simply do it through pip
-```
+```bash
 pip install -U jupyterlab
 ```
 
@@ -51,7 +51,7 @@ Additional kernels can be added.
 
 To install R, two methods are available, one that uses R packages integrated into Anaconda, or connecting to the personal R session, which allows utilization of personal libraries.
 
-```
+```bash
 ## Method 1: Installation of R through conda. Packages can be installed here
 conda install -c r r-essentials
 R      ## run by anaconda
@@ -66,6 +66,8 @@ sudo apt-get install libssl-dev
 ldconfig -p | grep gfortran  ## check presence of libraries
 
 R
+```
+```R
 install.packages(c('repr', 'IRdisplay', 'crayon', 'pbdZMQ', 'devtools'))
 devtools::install_github('IRkernel/IRkernel')
 > IRkernel::installspec()  # to register the kernel in the current R installation
@@ -74,7 +76,7 @@ devtools::install_github('IRkernel/IRkernel')
 ```
 
 Running R code within a Python notebook is possible through magics. First, install the specific package rpy2 and dependencies.
- ```
+ ```bash
 module load gcc
 pip install rpy2
 pip install tzlocal
@@ -89,7 +91,7 @@ Then, within the notebook, use `%load_ext rpy2.ipython` in one cell, which will 
 ### bash kernel
 
 Installing the bash kernel is easily done with pip.
-```
+```bash
 pip install bash_kernel
 python -m bash_kernel.install
 ```
@@ -99,12 +101,12 @@ To use bash within a Python notebook, start with `%%script bash`
 ## Problem with R kernel
 
 A way to see what kernels are installed, run this code:
-```
+```bash
 jupyter kernelspec list
 ```
 
 For message `Error: package ‘pbdZMQ’ was installed by an R version with different internals; it needs to be reinstalled for use with this R version`, update R packages;
-```
+```R
 # list all packages where an update is available
 old.packages()
 
@@ -114,13 +116,13 @@ update.packages(ask = FALSE)
 
 # Extensions
 The base JupyterLab application includes a core set of extensions, which provide the features described in this user guide (notebook, terminal, text editor, etc.) You can install new extensions using the name of a valid JupyterLab extension npm package on npm (package manager for Node.js packages). Use the `my-extension@version` syntax to install a specific version of an extension
-```
+```bash
 jupyter labextension install my-extension
 jupyter labextension install my-extension@1.2.3
 ```
 
 `npm` is a package manager for the JavaScript programming language. Both Node.js and it's package manager `npm` are installed together.
-```
+```bash
 sudo apt-get update
 sudo apt install nodejs npm
 ```
@@ -128,7 +130,7 @@ sudo apt install nodejs npm
 ## variable inspector
 ### labextension for LAB
 https://www.npmjs.com/package/@lckr/jupyterlab_variableinspector
-```
+```bash
 ## Install extension and confirm installation
 jupyter labextension install @lckr/jupyterlab_variableinspector
 jupyter labextension list
@@ -136,7 +138,7 @@ jupyter labextension list
 List indicates `@lckr/jupyterlab_variableinspector v0.1.0  enabled  OK`. After opening Jupyter, on right click in a notebook, the last option is `Open Variable Inspector`, and a new window will appear. On top, it indicates `Inspecting python-kernel 'python3'`.
 
 Trying to install from github.
-```
+```bash
 jupyter labextension uninstall @lckr/jupyterlab_variableinspector
 
 cd ~/software
@@ -150,7 +152,7 @@ jupyter labextension install .
 Now I see `Inspecting R-kernel 'ir'` on Jupyter lab. It switches between Python and R depending on the notebook in use. It does not work with Bash.
 
 ### nbextension for NOTEBOOK
-```
+```bash
 ## Install extension
 pip install jupyter_contrib_nbextensions
 jupyter contrib nbextension install --user
