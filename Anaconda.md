@@ -17,7 +17,19 @@ conda update conda
 ```
 
 ### manage packages
-See outdated packages
+#### List packages
+```
+## see all packages
+conda list
+
+## see conda packages
+conda list | grep -vE "pypi|py36"
+
+## list pip-installed packages
+pip list
+```
+
+#### See outdated packages
 ```bash
 pip list --outdated
 ```
