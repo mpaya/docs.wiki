@@ -27,7 +27,7 @@ docker pull quay.io/repository/biocontainers/bowtie2:<tag>
 ### Build references
 ```
 mkdir bt2_index && cd bt2_index
-bowtie2-build ../Arabidopsis_thaliana_TAIR10.fa Arabidopsis_thaliana_TAIR10
+bowtie2-build ../TAIR10.fa TAIR10
 ```
 
 ### Map reads
@@ -35,7 +35,7 @@ An example from Galaxy.
 ```
 bowtie2  \
 -p ${GALAXY_SLOTS:-4} \
--x '/galaxy-central/tool-data/Brapa_chiifu_v3.0/bowtie2_index/Brapa_chiifu_v3.0/Brapa_chiifu_v3.0' \
+-x '/galaxy-central/tool-data/TAIR10/bowtie2_index/TAIR10/TAIR10' \
 -1 'input_f.fastq.gz' \
 -2 'input_r.fastq.gz' \
 -I 0 \
