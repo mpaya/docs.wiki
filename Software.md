@@ -8,6 +8,8 @@
 
 [[ngs.plot]]
 
+[[SAMtools]]
+
 ### General 
 
 [[drive]] 
