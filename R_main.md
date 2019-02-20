@@ -1,3 +1,14 @@
+### Packages
+* Work with data
+  * [[tidyverse]]
+
+* ChIP-Seq
+  * [[ChIPpeakAnno]]
+
+* Plots
+  * [[ggplot]]
+    * [[Histogram]]
+
 
 
 ### Histogram: plot and data table
