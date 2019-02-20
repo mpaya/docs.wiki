@@ -18,7 +18,7 @@ conda update conda
 
 ### manage packages
 #### List packages
-```
+```bash
 ## see all packages
 conda list
 
