@@ -2,7 +2,7 @@
 
 [[Anaconda]]
 
-[[BEDtools]]
+[[BEDTools]]
 
 [[Bowtie2]]
 
