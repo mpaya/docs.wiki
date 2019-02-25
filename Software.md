@@ -2,6 +2,8 @@
 
 [[Anaconda]]
 
+[[BEDtools]]
+
 [[Bowtie2]]
 
 [[JupiterLab]] and some [[tricks | jupyter_nb-tricks]]
