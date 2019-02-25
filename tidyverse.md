@@ -6,6 +6,8 @@ library(tidyverse)
 [[Data import|https://github.com/rstudio/cheatsheets/blob/master/data-import.pdf]]
 
 ## tidyr
+[Full list of functions](https://tidyr.tidyverse.org/reference/index.html)
+
 There are two fundamental verbs of data tidying:
 
 * `gather()` takes multiple columns, and gathers them into key-value pairs: it makes “wide” data longer.
@@ -51,6 +53,8 @@ df %>% mutate(x = replace_na(x, 0))
 
 
 ## dplyr
+[Full list of functions](https://dplyr.tidyverse.org/reference/index.html)
+
 dplyr is a grammar of data manipulation, providing a consistent set of verbs that help you solve the most common data manipulation challenges:
 
 * `mutate()` adds new variables that are functions of existing variables
@@ -61,8 +65,6 @@ dplyr is a grammar of data manipulation, providing a consistent set of verbs tha
 * `arrange()` changes the ordering of the rows.
 
 These all combine naturally with `group_by()` which allows you to perform any operation “by group”. Also, multiple `join_()` are available.
-
-[Full list of functions](https://dplyr.tidyverse.org/reference/index.html)
 
 #### Examples
 ```R
