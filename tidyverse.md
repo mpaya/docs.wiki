@@ -45,8 +45,43 @@ mini_iris %>% gather(key = "flower_att", value = "measurement", -Species)
 ## quasiquotation can be handled
 var <- "x"
 df %>% separate(!!var, c("key","value"), ":")
+
+df %>% mutate(x = replace_na(x, 0))
 ```
 
 
 ## dplyr
+dplyr is a grammar of data manipulation, providing a consistent set of verbs that help you solve the most common data manipulation challenges:
 
+* `mutate()` adds new variables that are functions of existing variables
+* `select()` picks variables based on their names.
+* `rename()` changes the name of a variable keeping all the rest
+* `filter()` picks cases based on their values.
+* `summarise()` reduces multiple values down to a single summary.
+* `arrange()` changes the ordering of the rows.
+
+These all combine naturally with `group_by()` which allows you to perform any operation “by group”. Also, multiple `join_()` are available.
+
+[Full list of functions](https://dplyr.tidyverse.org/reference/index.html)
+
+#### Examples
+```R
+## Get contents of a column
+mtcars %>% pull(cyl)
+
+## filter by a parameter, grouped by another variable
+starwars %>% group_by(gender) %>% filter(mass > mean(mass, na.rm = TRUE))
+
+## Select accepts multiple formats
+select(iris, obs = starts_with('S'))
+
+## mutate has various functions
+mtcars %>% as_tibble() %>% mutate(
+  mpg = NULL,  # drop variable
+  disp = disp * 0.0163871  # convert to litres
+  rank = min_rank(desc(mpg))
+)
+
+## tables can be ordered by categories
+mtcars %>% group_by(cyl) %>% arrange(desc(wt), .by_group = TRUE)
+```
