@@ -35,25 +35,26 @@ make uninstall
 ### Build indexes
 ```bash
 ~/software/gmap-2019-03-04/bin/gmap_build \
---dir= ~/analysis/reference/ \
+--dir=~/analysis/reference/ \
 --db=Brapa \
 -s none \
 ~/libraries/Brapa/Brapa.fasta > gmap-build.out 2>&1 &
 ```
+If dir is not specified, the reference is built on `~/software/gmap-2019-03-04/share/Brapa/`
 
 ### gmap
 ```bash
 ~/software/gmap-2019-03-04/bin/gmap \
---dir= ~/analysis/reference/ \
+--dir=~/analysis/reference/ \
 --db=Brapa \
 --nthreads=4 \
---cross-species\
+--cross-species \
 --format=gff3_gene \
 --npaths=0 \
 --split-output=lncrna \
-~/libraries/Arabidopsis_thaliana_TAIR10/NONCODEv5_arabidopsis_gene_cc.gz
+~/libraries/Arabidopsis_thaliana_TAIR10/NONCODEv5_arabidopsis.fa.gz
 ```
-Note: gsnap (and I assume gmap) can read gzipped FASTA/FASTQ if `zlib` library is present.
+Note: gsnap/gmap can read gzipped FASTA/FASTQ if `zlib` library is present. Aso use `zcat fasta.gz | gmap`
 
 ### gsnap
 ```bash
