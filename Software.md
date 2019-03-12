@@ -6,6 +6,8 @@
 
 [[Bowtie2]]
 
+[[gmap/gsnap]]
+
 [[JupiterLab]] and some [[tricks | jupyter_nb-tricks]]
 
 [[MAnorm]]
