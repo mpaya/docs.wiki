@@ -4,7 +4,7 @@ JupyterLab is installed over an existing Anaconda3 installation.
 
 ```bash
 ## prepare environment
-echo 'export PATH=$USER/software/anaconda3-5.1.0/bin:$PATH' >> ~/.bashrc 
+echo 'export PATH=$USER/software/anaconda3/bin:$PATH' >> ~/.bashrc 
 source ~/.bashrc 
 ```
 
