@@ -4,7 +4,7 @@ JupyterLab is installed over an existing Anaconda3 installation.
 
 ```bash
 ## prepare environment
-echo 'export PATH=$USER/software/anaconda3/bin:$PATH' >> ~/.bashrc 
+echo 'export PATH=$HOME/software/anaconda3/bin:$PATH' >> ~/.bashrc 
 source ~/.bashrc 
 ```
 
@@ -32,7 +32,7 @@ ssh YOUR_USER@HOST
 jupyter lab --no-browser --port=8888
 
 ## There will be a link with a token, copy it on your browser and change the port accordingly.
-http://localhost:1221
+http://localhost:1221...token...
 
 ## To close the connection
 # remote server, close jupyter and logout
