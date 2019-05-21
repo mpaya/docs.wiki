@@ -38,14 +38,25 @@ cat tools.yml
   connection: local
   vars:
       galaxy_tools_tool_list_files: [ "files/my_tool_list.yaml" ]
-      galaxy_tools_galaxy_instance_url: http://127.0.0.1:8080/
-      galaxy_tools_api_key: HSNiugRFvgT574F43jZ7N9F3
+      galaxy_tools_galaxy_instance_url: http://127.0.0.1:8090/
+      galaxy_tools_api_key: admin  # master key is HSNiugRFvgT574F43jZ7N9F3
   roles:
       - galaxyprojectdotorg.galaxy-tools
 
 ansible-playbook tools.yml
 ```
 Wait and check installation success.
+
+3. Install workflows
+
+On the downloaded role there is a script to install workflows. Copy desired workflows into a Galaxy-shared location, such as a new directory `~/DockerFolders/my_files`.
+```
+for f in /export/my_files/*.ga; 
+do
+    python /export/galaxy-tools-playbook/roles/galaxyprojectdotorg.galaxy-tools/files/install_workflow.py \
+    -w $f -g http://127.0.0.1:8090/ -a admin
+done
+```
 
 ### Change tool order
 This can be achieved by changing section order in integrated tool panel. After restart, sections should keep the new order. 
@@ -90,12 +101,12 @@ Instructions followed from [Galaxy](https://galaxyproject.org/admin/tools/add-to
 
 To start with the integration of the new tool, a directory to store local tools is created that will be later mapped to docker. Here, local tools will be administered from `~/DockerFolders/my_galaxy_tools/`
 ```bash
-mkdir -p ~/DockerFolders/my_galaxy_tools/my_tool
+mkdir -p ~/DockerFolders/my_galaxy_tools/${my_tool}
 ```
 
 To inform Galaxy of the execution details of our tool, we need to generate a tool definition file, `tool_wrapper.xml` within the created directory. All tools are wrapped, these wrappers can be used as guidance.
 ```bash
-touch ~/DockerFolders/my_galaxy_tools/my_tool/tool_wrapper.xml
+touch ~/DockerFolders/my_galaxy_tools/${my_tool}/tool_wrapper.xml
 ```
 
 A configuration file is created for Galaxy to find the tool. As example, this code can be added to `~/DockerFolders/my_galaxy_tools/my_tools.xml` 
@@ -103,7 +114,7 @@ A configuration file is created for Galaxy to find the tool. As example, this co
 <?xml version='1.0' encoding='utf-8'?>
 <toolbox monitor="true">
  <section name="MyTools" id="myTools">
-    <tool file="/local_tools/my_tool/tool_wrapper.xml" />
+    <tool file="/local_tools/${my_tool}/tool_wrapper.xml" />
  </section>
 </toolbox>
 ```
@@ -134,14 +145,17 @@ docker exec -it galaxy_mytools bash
 pip install planemo
 
 ## run the verification steps
-planemo lint local_tools/my_tool/
-planemo test local_tools/my_tool/
-planemo serve local_tools/my_tool/
+planemo lint /local_tools/${my_tool}/
+planemo test /local_tools/${my_tool}/
+planemo serve /local_tools/${my_tool}/
 
 serving on http://127.0.0.1:9090
+
+## after finishing
+exit
 ```
 
-The port 9090 is not exposed or mapped to a local one. I tried to manually enable exposition of this port with no success, but here is the code I used.
+The port 9090 is not exposed or mapped to a local one (with the regular docker run). I tried to manually enable exposition of this port with no success, but here is the code I used.
 ```bash
 ## first, stop the container and find the container ID
 docker stop galaxy_mytools
@@ -163,5 +177,6 @@ systemctl start docker
 ## re-run docker and try again planemo serve
 docker start galaxy_mytools
 docker exec -it galaxy_mytools bash
-planemo serve local_tools/my_tool/
+planemo serve local_tools/${my_tool}/
 ```
+Also, running docker adding `-p 1234:9090`did not help, although the port seems to be mapped and exposed in this case. I may ask about it.
