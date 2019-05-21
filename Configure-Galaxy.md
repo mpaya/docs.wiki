@@ -31,8 +31,19 @@ cd galaxy-tools-playbook && ansible-galaxy install -f -r requirements_roles.yml 
 
 ## copy my tool list to files and modify tools.yml
 mv ../my_tool_list.yaml files/
-vim tools.yml  # galaxy_tools_tool_list_files: [ "files/my_tool_list.yaml" ]
-ansible-playbook tools.yml -i "localhost," --extra-vars galaxy_tools_api_key=HSNiugRFvgT574F43jZ7N9F3
+vim tools.yml
+cat tools.yml
+- hosts: localhost
+  gather_facts: False
+  connection: local
+  vars:
+      galaxy_tools_tool_list_files: [ "files/my_tool_list.yaml" ]
+      galaxy_tools_galaxy_instance_url: http://127.0.0.1:8080/
+      galaxy_tools_api_key: HSNiugRFvgT574F43jZ7N9F3
+  roles:
+      - galaxyprojectdotorg.galaxy-tools
+
+ansible-playbook tools.yml
 ```
 Wait and check installation success.
 
