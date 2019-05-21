@@ -1,22 +1,48 @@
-## Create a library recognized by Galaxy in Docker
-When we mounted Galaxy, we mapped the local directory `~/DockerFolders/galaxy_v1` to `/export` within docker. Thus, with `sudo` privileges, we can create a `libraries` directory where Galaxy was installed that will be recognized and can store our sequences, indexes, databases, etc.
+## Install tools
+[Galaxy docs](https://galaxyproject.org/admin/tools/add-tool-from-toolshed-tutorial/). As administrator, tools from the Tool Shed can be manually installed from the Admin panel. But when there are many tools, this process can be tedious. There is a way to automate this process, using `ansible-playbook`. Ansible is already installed in Docker-galaxy, and a [ready-to-use playbook](https://github.com/afgane/galaxy-tools-playbook) is available on GitHub.
+1. Create `my_tool_list.yaml`
+
+Avoid using the name `tool_list.yaml` or the playbook will install a huge sample list. In this file, tools and data managers are specified.
 ```
-sudo mkdir -p ~/DockerFolders/galaxy_v1/libraries/uniprot/uniprot_sprot
+tools:
+- name: fastqc
+  owner: devteam
+  tool_panel_section_label: 'NGS: QC and Manipulation'
+  revisions:
+  - '9da02be9c6cc'  # v0.72
+- name: data_manager_manual
+  owner: iuc
+  tool_shed_url: https://toolshed.g2.bx.psu.edu
+  revisions:
+  - 6524e573d9c2
 ```
-If we had a blast database at this location, we could introduce it on Galaxy data managers like this:
+Put this file into a location recognized by Galaxy.
 ```
-{"data_tables": {"blastdb_p": [{"path": "/export/libraries/uniprot/uniprot_sprot", 
-                                "name": "UniProtKB_Swiss-Prot", 
-                                "value": "uniprot_sprot"}]
+cp my_tool_list.yaml ~/DockerFolders/galaxy_v1/
 ```
 
-## Change tool order
+2. Install tools with playbook
+```bash
+## prepare environment
+docker exec -it galaxy_mytools bash
+cd /export
+git clone https://github.com/afgane/galaxy-tools-playbook.git
+cd galaxy-tools-playbook && ansible-galaxy install -f -r requirements_roles.yml -p roles
+
+## copy my tool list to files and modify tools.yml
+mv ../my_tool_list.yaml files/
+vim tools.yml  # galaxy_tools_tool_list_files: [ "files/my_tool_list.yaml" ]
+ansible-playbook tools.yml -i "localhost," --extra-vars galaxy_tools_api_key=HSNiugRFvgT574F43jZ7N9F3
+```
+Wait and check installation success.
+
+### Change tool order
 This can be achieved by changing section order in integrated tool panel. After restart, sections should keep the new order. 
 ```bash
 vim /home/$USER/DockerFolders/galaxy_v1/galaxy-central/integrated_tool_panel.xml
 ```
 
-## Parallelize Galaxy tools
+### Parallelize Galaxy tools
 By default, tools on Galaxy run on a single core. To speed up the process, some of them can be multithreaded (like bowtie2). Some lines can be added to `job_conf.xml`.
 ```bash
 cd ~/DockerFolders/galaxy_v1/galaxy-central/config
@@ -34,6 +60,18 @@ Added a new multi-threaded destination
     <tool id="bowtie2" destination="slurm_2threads"/>
     <tool id="deeptools"  destination="slurm_2threads" />
 </tools>
+```
+
+## Create a library recognized by Galaxy in Docker
+When we mounted Galaxy, we mapped the local directory `~/DockerFolders/galaxy_v1` to `/export` within docker. Thus, with `sudo` privileges, we can create a `libraries` directory where Galaxy was installed that will be recognized and can store our sequences, indexes, databases, etc.
+```
+sudo mkdir -p ~/DockerFolders/galaxy_v1/libraries/uniprot/uniprot_sprot
+```
+If we had a blast database at this location, we could introduce it on Galaxy data managers like this:
+```
+{"data_tables": {"blastdb_p": [{"path": "/export/libraries/uniprot/uniprot_sprot", 
+                                "name": "UniProtKB_Swiss-Prot", 
+                                "value": "uniprot_sprot"}]
 ```
 
 ## Local installation of a tool in Docker-Galaxy
