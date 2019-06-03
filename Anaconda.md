@@ -40,4 +40,8 @@ for pkg in $(pip list --outdated | sed 's; \+;\t;g' | cut -f1 | sed 1,2d); do pi
 
 ## For specific packages, e.g. pip
 pip install --upgrade pip
+
+## Interactive mode with pip-review
+pip install pip-review
+pip-review --local --interactive
 ```
