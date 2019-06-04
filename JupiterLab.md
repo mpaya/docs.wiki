@@ -71,8 +71,6 @@ sudo apt-get install libssl-dev
 ldconfig -p | grep gfortran  ## check presence of libraries
 
 R
-```
-```R
 install.packages(c('repr', 'IRdisplay', 'crayon', 'pbdZMQ', 'devtools'))
 devtools::install_github('IRkernel/IRkernel')
 > IRkernel::installspec()  # to register the kernel in the current R installation
@@ -80,6 +78,7 @@ devtools::install_github('IRkernel/IRkernel')
 > installed.packages()[c("IRkernel"),]   ## check installation
 ```
 
+#### Magics
 Running R code within a Python notebook is possible through magics. First, install the specific package rpy2 and dependencies.
  ```bash
 module load gcc
@@ -103,14 +102,14 @@ python -m bash_kernel.install
 
 To use bash within a Python notebook, start with `%%script bash`
 
-## Problem with R kernel
+## Errors with R kernel
 
 A way to see what kernels are installed, run this code:
 ```bash
 jupyter kernelspec list
 ```
 
-For message `Error: package ‘pbdZMQ’ was installed by an R version with different internals; it needs to be reinstalled for use with this R version`, update R packages;
+* For message `Error: package ‘pbdZMQ’ was installed by an R version with different internals; it needs to be reinstalled for use with this R version`, update R packages;
 ```R
 # list all packages where an update is available
 old.packages()
@@ -118,6 +117,8 @@ old.packages()
 # update all available packages without prompt
 update.packages(ask = FALSE)
 ```
+
+* Another error is `Error in loadNamespace(name) : there is no package called ‘IRkernel’`. This may be solved following the steps above and reinstalling `IRkernel`
 
 # Extensions
 The base JupyterLab application includes a core set of extensions, which provide the features described in this user guide (notebook, terminal, text editor, etc.) You can install new extensions using the name of a valid JupyterLab extension npm package on npm (package manager for Node.js packages). Use the `my-extension@version` syntax to install a specific version of an extension
