@@ -57,6 +57,16 @@ do
     -w $f -g http://127.0.0.1:8090/ -a admin
 done
 ```
+##### Ephemeris
+Ephemeris is a python package that includes commands to also install tools, workflows and data managers, among other functions ([link to documentation](https://ephemeris.readthedocs.io/en/latest/commands.html)).
+```bash
+## install tools
+shed-tools install -g "http://localhost:80" -a admin -t my_tool_list.yaml
+
+## install workflows
+workflow-install -u admin@galaxy.org -p admin -a admin -w files/*.ga
+```
+In galaxy-stable, a wrapper is provided so that `install-tools my_tool_list.yaml` in docker-build will create a galaxy instance and install tools with the command `shed-tools install -g "http://localhost:$PORT" -a admin -t "$1"`.
 
 ### Change tool order
 This can be achieved by changing section order in integrated tool panel. After restart, sections should keep the new order. 
