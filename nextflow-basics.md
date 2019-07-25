@@ -3,8 +3,10 @@
 #### Requirements
 Minimal
 * Bash 3.2 (or later) 
-* Java 8 (or later, up to 11)
+* [Java 8 (or later, up to 11)](https://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
 Optional
-* Docker or Singularity (> 3.0)
-* Conda
+* [Docker](https://docs.docker.com/install/) 
+* [Singularity (> 3.0)](https://sylabs.io/docs/#singularity)
+* [Conda](https://docs.conda.io/projects/conda/en/latest/index.html)
+
