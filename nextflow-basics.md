@@ -10,3 +10,9 @@ Optional
 * [Singularity (> 3.0)](https://sylabs.io/docs/#singularity)
 * [Conda](https://docs.conda.io/projects/conda/en/latest/index.html)
 
+### Installation
+To install, the following command will create the `nextflow` executable that can be moved and made accessible on `$PATH`.
+```
+wget -qO- https://get.nextflow.io | bash
+```
+
