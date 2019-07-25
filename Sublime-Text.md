@@ -1,4 +1,4 @@
-## Install with a Linux Package Repository
+## Install with a Linux Package Manager
 [From Sublime Text documentation.](https://www.sublimetext.com/docs/3/linux_repositories.html)
 
 
