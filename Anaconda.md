@@ -45,3 +45,36 @@ pip install --upgrade pip
 pip install pip-review
 pip-review --local --interactive
 ```
+
+## environments
+Environments may be used to install different packages with their respective requirements without getting conflict due to versions. Two ways of creating an environment, one using a `.yml` configurantion file and another specifying whatever needed on the command line. Here is a small example.
+
+environment.yml
+```bash
+name: manorm
+channels:
+ - defaults
+ - conda-forge
+ - bioconda
+dependencies:
+ - python=3.6.6
+ - openssl=1.0.2p=h14c3975_1002
+prefix: /home/otras/ini/pcl/store/software/anaconda3/envs/manorm
+```
+
+
+```bash
+# commands from https://towardsdatascience.com/getting-started-with-python-environments-using-conda-32e9f2779307
+conda create --name manorm python=3.7 -y
+conda info --envs
+source activate manorm  # with older python, conda activate
+source deactivate
+conda env update –f environment.yml –n manorm
+conda remove --name manorm --all
+
+# after running conda init, PATH has changed and conda is activated 
+# https://stackoverflow.com/questions/54429210/how-do-i-prevent-conda-from-activating-the-base-environment-by-default
+conda config --describe
+conda config --set auto_activate_base false
+```
+
