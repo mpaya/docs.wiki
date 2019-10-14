@@ -71,7 +71,7 @@ docker login --username=mpaya
 docker push mpaya/jupyter:0.1
 ```
 
-Uploading docker repos to github.
+Saving a copy of docker files to GitHub.
 ```bash
 ## if needed, configure git
 git config --global user.email "mpaya@mockmail.com"
