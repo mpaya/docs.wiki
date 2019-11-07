@@ -23,4 +23,6 @@
 [[Sublime Text]]
 
 ### Languages
+[[Java | java_install]]
+
 [[R | R_main]]
