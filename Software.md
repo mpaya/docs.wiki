@@ -12,6 +12,8 @@
 
 [[MAnorm]]
 
+[[MUSIC]]
+
 [[ngs.plot]]
 
 [[SAMtools]]
