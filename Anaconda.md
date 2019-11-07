@@ -46,7 +46,7 @@ pip install pip-review
 pip-review --local --interactive
 ```
 
-## environments
+## Environments
 Environments may be used to install different packages with their respective requirements without getting conflict due to versions. Two ways of creating an environment, one using a `.yml` configurantion file and another specifying whatever needed on the command line. Here is a small example.
 
 environment.yml
@@ -78,3 +78,9 @@ conda config --describe
 conda config --set auto_activate_base false
 ```
 
+#### Adding channels to default config
+```bash
+conda config --add channels defaults
+conda config --add channels bioconda
+conda config --add channels conda-forge
+```
