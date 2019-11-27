@@ -20,6 +20,17 @@ jupyter lab
 jupyter notebook
 ```
 
+### Manage jupyter servers
+Once launched, we can retrieve the token listing the running server. To terminate this, usually use `^C`.
+```
+## Find running jupyter servers
+jupyter notebook list
+
+## Kill jupyter from command line
+kill $(pgrep jupyter)
+jupyter notebook stop
+```
+
 ## Running from a remote server
 JupyterLab can be run from a remote server. Instructions followed from [https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/](https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/)
 
