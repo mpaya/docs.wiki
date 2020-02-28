@@ -12,6 +12,8 @@
 
 [[MAnorm]]
 
+[[MEME Suite]]
+
 [[MUSIC]]
 
 [[ngs.plot]]
