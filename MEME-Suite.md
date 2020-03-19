@@ -81,7 +81,9 @@ sudo make install
 make check
 ```
 
-Not sure on how this installation worked, there are 3 FAILs on the check. From the previous installation, to fix a bug that affects MEME, do a modification on file `/etc/ImageMagick-6/policy.xml`.
+Not sure on how this installation worked, there are 3 FAILs on the check. 
+
+From another [source](https://stackoverflow.com/questions/42928765/convertnot-authorized-aaaa-error-constitute-c-readimage-453), to fix a bug that affects MEME, do a modification on file `/etc/ImageMagick-6/policy.xml`.
 
 change line
 ```
@@ -91,8 +93,14 @@ to
 ```
 <policy domain="coder" rights="read|write" pattern="EPS" />
 ```
+and add
+```
+<policy domain="coder" rights="read|write" pattern="PNG" />
+<policy domain="coder" rights="read|write" pattern="LABEL" />
+```
+The label may be for pdf, but with this configuration it works on meme-chip.
 
-## Installation
+## Installation of MEME
 ```bash
 cd ~/software/meme-5.1.1
 
@@ -101,8 +109,7 @@ cd ~/software/meme-5.1.1
    --prefix=$HOME/software/meme-5.1.1 \
    --with-url=http://meme-suite.org/ \
    --enable-build-libxml2 \
-   --enable-build-libxslt \
-   --with-python /usr/bin/python2
+   --enable-build-libxslt
 
 make
 make test
@@ -119,8 +126,17 @@ Then make sure that the following two directories are added to
   This can often be done by editing the file named `.profile`:
 ```bash
 echo -e "\nexport PATH=$HOME/software/meme-5.1.1/bin:$HOME/software/meme-5.1.1/libexec/meme-5.1.1:\$PATH" >> ~/.profile
+source ~/.profile
 ```
 
-Still failing
+Installation successful!!
+
 http://meme-suite.org/index.html
 
+## Download databases
+To use some tools, databases are required.
+```bash
+cd ~/software/meme-5.1.1/
+wget http://meme-suite.org/meme-software/Databases/motifs/motif_databases.12.19.tgz
+tar xzf motif_databases.12.19.tgz
+```
