@@ -8,7 +8,7 @@ bash Anaconda3-5.2.0-Linux-x86_64.sh
 ## set location to ~/software/anaconda3 
 
 ## have location by default in PATH
-echo 'export PATH=/home/bioinfo5/software/anaconda3/bin:$PATH' >> .bashrc
+echo 'export PATH=/home/$USER/software/anaconda3/bin:$PATH' >> .bashrc
 
 ## Similar for python2
 wget https://repo.anaconda.com/archive/Anaconda2-5.2.0-Linux-x86_64.sh
@@ -47,7 +47,7 @@ pip-review --local --interactive
 ```
 
 ## Environments
-Environments may be used to install different packages with their respective requirements without getting conflict due to versions. Two ways of creating an environment, one using a `.yml` configurantion file and another specifying whatever needed on the command line. Here is a small example.
+Environments may be used to install different packages with their respective requirements without getting conflict due to versions. Two ways of creating an environment, one using a `.yml` configuration file and another specifying whatever needed on the command line. Here is a small example.
 
 environment.yml
 ```bash
@@ -71,14 +71,21 @@ conda create --name gat python=2.7.3 cython=0.25.2 numpy=1.15.4 gat=1.2.2 -y
 conda env create -f environment.yml –n manorm
 conda info --envs  # also 'conda env list'
 
-# on creation of the environment, conda will tell how to activate it
+# channels may be added to anaconda so it doesn't need to be specified with 'conda create'
+anaconda_dir=~/software/anaconda3
+if [[ -z $($anaconda_dir/bin/conda config --show | grep bioconda) ]]
+then
+    $anaconda_dir/bin/conda config --add channels bioconda
+fi
+
+# upon creation of the environment, conda will tell how to activate it
 conda activate gat  # sometimes the command is source activate
 conda deactivate
 
 # if there's error on activation, these are possible fixes
 # note: profile.d/conda.sh might be in different location within conda installation
-source ~/software/anaconda3/etc/profile.d/conda.sh
-conda activate ~/software/anaconda3/envs/manorm
+source $anaconda_dir/etc/profile.d/conda.sh
+conda activate $anaconda_dir/envs/manorm
 
 # management of the environment
 conda env update –f environment.yml –n manorm
