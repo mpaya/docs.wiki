@@ -66,8 +66,10 @@ prefix: /home/user/software/anaconda3/envs/manorm
 
 ```bash
 # create and see your environments
+# dependencies may be specified on the command line or in a file
 conda create --name gat python=2.7.3 cython=0.25.2 numpy=1.15.4 gat=1.2.2 -y
-conda info --envs
+conda env create -f environment.yml –n manorm
+conda info --envs  # also 'conda env list'
 
 # on creation of the environment, conda will tell how to activate it
 conda activate gat  # sometimes the command is source activate
@@ -86,8 +88,6 @@ conda remove --name manorm --all
 # https://stackoverflow.com/questions/54429210/how-do-i-prevent-conda-from-activating-the-base-environment-by-default
 conda config --describe
 conda config --set auto_activate_base false
-
-# more info on https://towardsdatascience.com/getting-started-with-python-environments-using-conda-32e9f2779307
 ```
 
 #### Adding channels to default config
@@ -96,3 +96,7 @@ conda config --add channels defaults
 conda config --add channels bioconda
 conda config --add channels conda-forge
 ```
+More info on environments:
+* https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
+* https://towardsdatascience.com/getting-started-with-python-environments-using-conda-32e9f2779307
+
