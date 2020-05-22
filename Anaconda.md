@@ -16,7 +16,7 @@ wget https://repo.anaconda.com/archive/Anaconda2-5.2.0-Linux-x86_64.sh
 conda update conda
 ```
 
-### manage packages
+### Manage packages
 #### List packages
 ```bash
 ## see all packages
@@ -59,23 +59,35 @@ channels:
 dependencies:
  - python=3.6.6
  - openssl=1.0.2p=h14c3975_1002
-prefix: /home/otras/ini/pcl/store/software/anaconda3/envs/manorm
+ - manorm=1.2
+prefix: /home/user/software/anaconda3/envs/manorm
 ```
 
 
 ```bash
-# commands from https://towardsdatascience.com/getting-started-with-python-environments-using-conda-32e9f2779307
-conda create --name manorm python=3.7 -y
+# create and see your environments
+conda create --name gat python=2.7.3 cython=0.25.2 numpy=1.15.4 gat=1.2.2 -y
 conda info --envs
-source activate manorm  # with older python, conda activate
-source deactivate
+
+# on creation of the environment, conda will tell how to activate it
+conda activate gat  # sometimes the command is source activate
+conda deactivate
+
+# if there's error on activation, these are possible fixes
+# note: profile.d/conda.sh might be in different location within conda installation
+source ~/software/anaconda3/etc/profile.d/conda.sh
+conda activate ~/software/anaconda3/envs/manorm
+
+# management of the environment
 conda env update –f environment.yml –n manorm
 conda remove --name manorm --all
 
-# after running conda init, PATH has changed and conda is activated 
+# after running 'conda init' for the first time, PATH is changed and conda is activated by default 
 # https://stackoverflow.com/questions/54429210/how-do-i-prevent-conda-from-activating-the-base-environment-by-default
 conda config --describe
 conda config --set auto_activate_base false
+
+# more info on https://towardsdatascience.com/getting-started-with-python-environments-using-conda-32e9f2779307
 ```
 
 #### Adding channels to default config
