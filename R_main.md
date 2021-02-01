@@ -1,3 +1,43 @@
+# Installing R
+```R
+# prepare environment
+sudo apt install r-base-core
+sudo apt-get update
+sudo apt-get install g++ gfortran libxml2-dev libcurl4-gnutls-dev
+sudo apt-get install libssl-dev
+
+# install kernel for jupyter
+R
+install.packages(c('repr', 'IRdisplay', 'crayon', 'pbdZMQ', 'devtools'))
+devtools::install_github('IRkernel/IRkernel')
+IRkernel::installspec()  # to register the kernel in the current R installation
+[InstallKernelSpec] Installed kernelspec ir in /home/bioinfo5/.local/share/jupyter/kernels/ir
+```
+
+## Extra R packages
+```R
+sudo apt-get install libblas-dev liblapack-dev  # for package ggplot2
+sudo apt-get install libproj-dev  # for package ggalt
+sudo apt-get install libpng-dev  # for package KEGGREST
+install.packages(c("tidyverse","ggalt","gridExtra","yaml","treemap","pheatmap","RColorBrewer","VennDiagram"))
+source("https://bioconductor.org/biocLite.R")
+biocLite(c("edgeR","DESeq2","KEGGREST","Biostrings","biomaRt","tximport","limma","GO.db"))
+
+pck <- c("tidyverse", "ggalt", "gridExtra", "yaml", "treemap", "pheatmap", "RColorBrewer", "VennDiagram")
+for (p in pck) {if (!require(p, character.only = TRUE )){print(p)}}
+for (p in pck) {if (!require(p, character.only = TRUE )){install.packages(p)}}
+
+pck <- c("edgeR","DESeq2","KEGGREST","Biostrings","biomaRt","tximport","limma","GO.db")
+for (p in pck) {if (!require(p, character.only = TRUE )){biocLite(p)}}
+```
+
+If having issue due to xml2.
+```R
+remove.packages("xml2")
+rm -fr '/home/bioinfo5/R/x86_64-pc-linux-gnu-library/3.4/00LOCK-xml2'
+install.packages("xml2")
+```
+
 ### Packages
 * Work with data
   * [[tidyverse]]
