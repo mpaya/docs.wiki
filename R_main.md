@@ -6,6 +6,12 @@ sudo apt-get update
 sudo apt-get install g++ gfortran libxml2-dev libcurl4-gnutls-dev
 sudo apt-get install libssl-dev
 
+sudo apt-get install xorg-dev liblzma-dev libbz2-dev libpcre2-dev aptitude
+sudo aptitude install libreadline-dev
+
+# to allow compilation in html and pdf, install LaTex
+sudo apt-get install texinfo texlive texlive-fonts-extra
+
 # install kernel for jupyter
 R
 install.packages(c('repr', 'IRdisplay', 'crayon', 'pbdZMQ', 'devtools'))
