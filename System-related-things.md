@@ -7,3 +7,6 @@
 * [[Personalizing Mint]]
 
 * [[File transfer]]
+
+### Ubuntu
+* [[Install Cinnamon desktop]]
