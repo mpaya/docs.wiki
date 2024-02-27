@@ -35,6 +35,7 @@ jupyter notebook stop
 JupyterLab can be run from a remote server. Instructions followed from [https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/](https://ljvmiranda921.github.io/notebook/2018/01/31/running-a-jupyter-notebook/)
 
 ```bash
+# Option 1: open directly on a remote server.
 ## From your computer, open a tunnel. 1221 is an example port, it can be modified. 
 ssh -N -f -L localhost:1221:localhost:8888 YOUR_USER@HOST
 
@@ -51,6 +52,31 @@ CTRL + C, then Y
 logout
 # local machine, kill the tunnel on htop or:
 sudo netstat -lpn | grep :1221 && kill PID
+
+# Option 2: run inside a job in a HPC cluster
+## This example uses an interactive job and does not change the port (may clash with local instance)
+srun --nodes=1 --ntasks-per-node=1 --mem=100G --time=36:00:00 --pty bash -i
+conda activate base
+jupyter lab --no-browser  --ip "*"
+
+## check the computation node of the job and open the tunnel
+ssh -N -f -L localhost:8888:REMOTE_NODE:8888 YOUR_USER@HOST
+
+```
+Example to run jupyter on a batch job from https://towardsdatascience.com/how-to-connect-to-jupyterlab-remotely-9180b57c45bb
+```bash
+#!/bin/bash
+# launch jupyter
+
+#SBATCH -J jupyter
+#SBATCH --time=1:00:00
+#SBATCH --mem=20G
+
+# Setup Environment
+source activate base
+
+jupyter lab --no-browser --ip "*" \
+            --notebook-dir /PATH/TO/DIR
 ```
 
 ## Upgrade
