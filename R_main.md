@@ -84,4 +84,53 @@ pg <- ggplot_build(p)
 
 On `pg$data[[1]]` is the table with summary values.   :)
 
+# Install R from source
 
+Download the latest Linux installer from https://www.r-project.org/. In this case, it was `R-4.5.1.tar.gz`. Extract and open a terminal within the folder. This code will install R in `/opt/R/`, this prefix can be customized. Several libraries required to handle images are indicated in case of requiring to add them manually.
+
+```bash
+## installing R
+
+R_VERSION=4.5.1
+./configure \
+    --prefix=/opt/R/${R_VERSION} \
+    --enable-memory-profiling \
+    --enable-R-shlib \
+    --with-blas \
+    --with-lapack #\
+#    --with-cairo --with-libpng --with-jpeglib --with-libtiff
+
+make
+make check
+sudo make install
+
+# make R visible to the system and RStudio
+echo -e "export RSTUDIO_WHICH_R=/opt/R/${R_VERSION}/bin/R" >> ~/.profile
+echo -e "export PATH=/opt/R/${R_VERSION}/bin:$PATH" >> ~/.bashrc
+## close and reopen session
+
+## optional steps
+# for ggVennDiagram
+sudo apt-get install libudunits2-dev libgdal-dev
+
+# for newer ubuntu (>=20) to find libgfortran.so.4
+sudo apt-get install gfortran-7
+
+# reconfigure java after finding an error
+sudo /opt/R/${R_VERSION}/bin/R CMD javareconf JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/
+
+# Options I took to handle errors with Cairo device
+sudo apt-get install libcairo2-dev
+# in R
+install.packages("Cairo")
+# place the following in your ~/.Rprofile
+setHook(packageEvent("grDevices", "onLoad"),
+function(...) grDevices::X11.options(type='cairo'))
+options(device='x11')
+# another option
+x11(type="cairo")
+# also works
+options(bitmapType="cairo")
+# or install directly from store
+sudo apt-get install r-cran-cairo
+```
